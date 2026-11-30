@@ -1,0 +1,34 @@
+#
+# SPDX-FileCopyrightText: Katastima Authors
+# SPDX-License-Identifier: EUPL-1.2
+#
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+      - name: Build using Gradle
+        run: ./gradlew assemble
+      - name: Check using Gradle
+        run: ./gradlew check
+      - name: Build shadow jar using Gradle
+        run: ./gradlew clean shadowJar
+      - uses: actions/upload-artifact@v3 # v3 is deprecated, but v4+ does not work ¯\_ (ツ)_/¯
+        with:
+          archive: false
+          name: apk-scanner
+          path: ./cli/build/libs/cli-all.jar

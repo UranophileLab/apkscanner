@@ -1,0 +1,3 @@
+[submodule "sampledata"]
+	path = sampledata
+	url = https://codeberg.org/Katastima/apkscanner-data.git
